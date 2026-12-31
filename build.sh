@@ -2,7 +2,6 @@
 
 SRC_DIR="./src"
 BUILD_DIR="./build"
-BUILD_DIR_ABSOLUTE=$(realpath "$BUILD_DIR")
 MANIFEST_FILE="$SRC_DIR/manifest.json"
 CURRENT_VERSION=$(jq -r '.version' "$MANIFEST_FILE")
 VERSION="${1:-$CURRENT_VERSION}"
@@ -11,6 +10,7 @@ if ! mkdir -p "$BUILD_DIR"; then
     echo "Failed to create build directory: $BUILD_DIR"
     exit 1
 fi
+BUILD_DIR_ABSOLUTE=$(realpath "$BUILD_DIR")
 
 echo "Build directory confirmed: $BUILD_DIR"
 
